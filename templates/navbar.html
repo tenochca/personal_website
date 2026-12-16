@@ -1,6 +1,0 @@
-<nav class="navbar">
-    <a href="/" class="{{ 'active' if request.url.path == '/' else '' }}">home</a>
-    <a href="/about" class="{{ 'active' if request.url.path == '/about' else '' }}">about</a>
-    <a href="/logs" class="{{ 'active' if request.url.path.startswith('/logs') else '' }}">logs</a>
-    <a href="/projects" class="{{ 'active' if request.url.path == '/projects' else '' }}">projects</a>
-</nav>
