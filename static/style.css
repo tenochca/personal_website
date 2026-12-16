@@ -359,3 +359,85 @@ body {
   content: "";
   animation: none;
 }
+
+/* Expandable project rows. These can be moved into your stylesheet. */
+.project {
+    border-bottom: 1px solid var(--border);
+}
+
+.project:last-child {
+    border-bottom: none;
+}
+
+/* Reuses .list-entry for layout and hover; resets the button defaults */
+.project .list-entry {
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    color: var(--green-dim);
+    cursor: pointer;
+}
+
+.project .list-entry:focus-visible {
+    outline: 1px dashed var(--green-bright);
+    outline-offset: -3px;
+}
+
+/* [+] / [-] indicator, uses the existing .id slot on the right */
+.project .id::before {
+    content: "[+]";
+}
+
+.project.open .id::before {
+    content: "[-]";
+}
+
+.project.open .list-entry {
+    color: var(--green-bright);
+}
+
+.project.open .list-entry .title {
+    color: var(--green-bright);
+}
+
+/* Smooth open/close with no height measuring */
+.project-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.project.open .project-panel {
+    grid-template-rows: 1fr;
+}
+
+.project-panel-inner {
+    overflow: hidden;
+}
+
+.project-body {
+    padding: 0.25rem 1rem 1rem 2.25rem;
+    max-width: 70ch;
+}
+
+.project-body p {
+    margin: 0 0 0.75rem;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.project-body a {
+    color: var(--green-bright);
+    text-underline-offset: 3px;
+}
+
+.project-body a:hover {
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-panel { transition: none; }
+}

@@ -17,20 +17,67 @@
 {% endblock %}
 
 {% block content %}
-
 <div class="list">
-    <a href="https://github.com/softwareJengineer/v2_benchmarking-fork" class="list-entry">
-        <span class="title">AI-Enhanced Chat System for People with Demenentia</span>
-    </a>
-    <a href="https://github.com/tenochca/churn-mlops" class="list-entry">
-        <span class="title">End-to-End Customer Churn Prediction</span>
-    </a>
-    <a href="https://github.com/tenochca/gonky" class="list-entry">
-        <span class="title">Gonky: GUI for Conky</span>
-    </a>
+
+    <div class="project">
+        <button type="button" class="list-entry" aria-expanded="false" aria-controls="project-1">
+            <span class="prompt">&gt;</span>
+            <span class="title">AI-Enhanced Chat System for People with Dementia</span>
+            <span class="id" aria-hidden="true"></span>
+        </button>
+        <div class="project-panel" id="project-1" role="region">
+            <div class="project-panel-inner">
+                <div class="project-body">
+                    <p>A chat system that uses AI to support conversations with people living with dementia. Replace this with your own blurb.</p>
+                    <a href="https://github.com/softwareJengineer/v2_benchmarking-fork" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="project">
+        <button type="button" class="list-entry" aria-expanded="false" aria-controls="project-2">
+            <span class="prompt">&gt;</span>
+            <span class="title">End-to-End Customer Churn Prediction</span>
+            <span class="id" aria-hidden="true"></span>
+        </button>
+        <div class="project-panel" id="project-2" role="region">
+            <div class="project-panel-inner">
+                <div class="project-body">
+                    <p>An MLOps pipeline that takes customer churn prediction from raw data through training, deployment, and monitoring. Replace this with your own blurb.</p>
+                    <a href="https://github.com/tenochca/churn-mlops" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="project">
+        <button type="button" class="list-entry" aria-expanded="false" aria-controls="project-3">
+            <span class="prompt">&gt;</span>
+            <span class="title">Gonky: GUI for Conky</span>
+            <span class="id" aria-hidden="true"></span>
+        </button>
+        <div class="project-panel" id="project-3" role="region">
+            <div class="project-panel-inner">
+                <div class="project-body">
+                    <p>A graphical interface for configuring Conky, so you can build desktop system monitors without hand-editing config files. Replace this with your own blurb.</p>
+                    <a href="https://github.com/tenochca/gonky" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 {% endblock %}
 
 {% block script %}
-
+<script>
+    document.querySelectorAll('.project .list-entry').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var project = btn.closest('.project');
+            var isOpen = project.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen);
+        });
+    });
+</script>
 {% endblock %}
