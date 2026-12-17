@@ -92,10 +92,14 @@ body {
       calc(env(safe-area-inset-right, 0px) + 8px)
       calc(env(safe-area-inset-bottom, 0px) + 8px)
       calc(env(safe-area-inset-left, 0px) + 8px);
+      align-items: stretch;
+      min-height: 100dvh;
   }
 
   .terminal {
-    min-height: auto;
+      min-height: calc(100dvh - 12px);
+      padding: 0.75rem;
+      border-radius: 6px;
   }
 
   .hero-row {
